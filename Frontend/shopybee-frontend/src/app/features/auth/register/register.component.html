@@ -1,0 +1,71 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Create Account</h1>
+      <p>Join Shopybee today</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input id="name" type="text" formControlName="name" placeholder="Enter your full name" />
+        @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+          <span class="error-message">
+            @if (registerForm.get('name')?.errors?.['required']) { Name is required }
+            @else if (registerForm.get('name')?.errors?.['minlength']) { Name must be at least 2 characters }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="Enter your email" />
+        @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+          <span class="error-message">
+            @if (registerForm.get('email')?.errors?.['required']) { Email is required }
+            @else if (registerForm.get('email')?.errors?.['email']) { Please enter a valid email }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input id="phone" type="tel" formControlName="phone" placeholder="10-digit phone number" />
+        @if (registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched) {
+          <span class="error-message">
+            @if (registerForm.get('phone')?.errors?.['required']) { Phone number is required }
+            @else if (registerForm.get('phone')?.errors?.['pattern']) { Enter a valid 10-digit phone number }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="Minimum 8 characters" />
+        @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+          <span class="error-message">
+            @if (registerForm.get('password')?.errors?.['required']) { Password is required }
+            @else if (registerForm.get('password')?.errors?.['minlength']) { Password must be at least 8 characters }
+          </span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="Re-enter your password" />
+        @if (registerForm.get('confirmPassword')?.touched && registerForm.errors?.['passwordMismatch']) {
+          <span class="error-message">Passwords do not match</span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" [disabled]="loading">
+        {{ loading ? 'Creating account...' : 'Create Account' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account?
+      <a routerLink="/auth/login">Sign in here</a>
+    </p>
+  </div>
+</div>

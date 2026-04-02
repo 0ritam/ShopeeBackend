@@ -1,0 +1,46 @@
+<div class="form-container">
+  <div class="form-card card">
+    <h2>Manage Brands</h2>
+
+    <form [formGroup]="brandForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="categoryId">Category</label>
+        <select id="categoryId" formControlName="categoryId">
+          <option [value]="0" disabled>Select category</option>
+          @for (cat of categories; track cat.categoryId) {
+            <option [value]="cat.categoryId">{{ cat.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Brand Name</label>
+          <input id="name" type="text" formControlName="name" placeholder="e.g., Apple" />
+        </div>
+        <div class="form-group">
+          <label for="logo">Logo URL</label>
+          <input id="logo" type="text" formControlName="logo" placeholder="https://..." />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ loading ? 'Creating...' : 'Add Brand' }}
+      </button>
+    </form>
+  </div>
+
+  @if (brands.length > 0) {
+    <div class="existing-list card">
+      <h3>Existing Brands</h3>
+      @for (brand of brands; track brand.brandId) {
+        <div class="list-item">
+          <div class="list-item-info">
+            <img [src]="brand.logo" [alt]="brand.name" class="list-thumb" />
+            <span>{{ brand.name }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

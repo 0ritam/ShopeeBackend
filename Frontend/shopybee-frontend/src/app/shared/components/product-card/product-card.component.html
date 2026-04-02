@@ -1,0 +1,31 @@
+<div class="product-card">
+  <a [routerLink]="['/catalog/product', categoryId, product.brandId, product.productId]" class="card-link">
+    <div class="card-image">
+      <img [src]="product.mainImage" [alt]="product.name" loading="lazy" />
+      @if (product.discount > 0) {
+        <span class="discount-badge">-{{ product.discount }}%</span>
+      }
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">{{ product.name }}</h3>
+      <p class="card-brand">{{ product.brand }}</p>
+      <div class="card-specs">
+        <span>{{ product.ram }}GB RAM</span>
+        <span>{{ product.storage }}GB</span>
+      </div>
+      <div class="card-price">
+        @if (product.discount > 0) {
+          <span class="original-price">{{ product.price | currency:'INR' }}</span>
+          <span class="sale-price">{{ product.price | discountPrice:product.discount | currency:'INR' }}</span>
+        } @else {
+          <span class="sale-price">{{ product.price | currency:'INR' }}</span>
+        }
+      </div>
+    </div>
+  </a>
+  @if (showAddToCart) {
+    <button class="add-to-cart-btn" (click)="onAddToCart($event)">
+      Add to Cart
+    </button>
+  }
+</div>

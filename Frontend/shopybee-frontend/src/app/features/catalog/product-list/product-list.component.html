@@ -1,0 +1,27 @@
+<div class="page-header">
+  <h1>Products</h1>
+  <p>{{ products.length }} products found</p>
+</div>
+
+@if (loading) {
+  <app-loading-spinner />
+} @else if (products.length === 0) {
+  <div class="empty-state">
+    <h3>No products available</h3>
+    <p>Check back later for new products!</p>
+  </div>
+} @else {
+  <div class="grid grid-3">
+    @for (product of products; track product.productId) {
+      <app-product-card
+        [product]="product"
+        [categoryId]="categoryId"
+        (addToCart)="onAddToCart($event)"
+      />
+    }
+  </div>
+}
+
+<div class="nav-back">
+  <a routerLink="/catalog" class="btn btn-outline">Back to Categories</a>
+</div>

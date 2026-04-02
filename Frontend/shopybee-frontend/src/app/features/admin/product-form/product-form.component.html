@@ -1,0 +1,129 @@
+<div class="form-container">
+  <div class="form-card card">
+    <h2>Add New Product</h2>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="brandId">Brand</label>
+          <select id="brandId" formControlName="brandId" (change)="onBrandSelected()">
+            <option [value]="0" disabled>Select brand</option>
+            @for (brand of brands; track brand.brandId) {
+              <option [value]="brand.brandId">{{ brand.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="name">Product Name</label>
+          <input id="name" type="text" formControlName="name" placeholder="Product name" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="price">Price (INR)</label>
+          <input id="price" type="number" formControlName="price" />
+        </div>
+        <div class="form-group">
+          <label for="discount">Discount (%)</label>
+          <input id="discount" type="number" formControlName="discount" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ram">RAM (GB)</label>
+          <input id="ram" type="number" formControlName="ram" />
+        </div>
+        <div class="form-group">
+          <label for="storage">Storage (GB)</label>
+          <input id="storage" type="number" formControlName="storage" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="processor">Processor</label>
+          <input id="processor" type="text" formControlName="processor" />
+        </div>
+        <div class="form-group">
+          <label for="operatingSystem">Operating System</label>
+          <input id="operatingSystem" type="text" formControlName="operatingSystem" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="display">Display</label>
+          <input id="display" type="text" formControlName="display" />
+        </div>
+        <div class="form-group">
+          <label for="simCardSlot">SIM Card Slot</label>
+          <select id="simCardSlot" formControlName="simCardSlot">
+            <option value="Dual">Dual</option>
+            <option value="Single">Single</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="frontCamera">Front Camera (MP)</label>
+          <input id="frontCamera" type="number" formControlName="frontCamera" />
+        </div>
+        <div class="form-group">
+          <label for="rearCamera">Rear Camera (MP)</label>
+          <input id="rearCamera" type="number" formControlName="rearCamera" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="batteryBackup">Battery (mAh)</label>
+          <input id="batteryBackup" type="number" formControlName="batteryBackup" />
+        </div>
+        <div class="form-group">
+          <label for="warranty">Warranty (Years)</label>
+          <input id="warranty" type="number" formControlName="warranty" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="quantity">Quantity in Stock</label>
+          <input id="quantity" type="number" formControlName="quantity" />
+        </div>
+        <div class="form-group">
+          <label for="batteryDetail">Battery Details</label>
+          <input id="batteryDetail" type="text" formControlName="batteryDetail" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="mainImage">Main Image URL</label>
+        <input id="mainImage" type="text" formControlName="mainImage" placeholder="https://..." />
+      </div>
+
+      <div class="form-group">
+        <label for="images">Additional Images (comma-separated URLs)</label>
+        <textarea id="images" formControlName="images" rows="2" placeholder="url1, url2, url3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" formControlName="description" rows="4"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="itemsInBox">Items in Box</label>
+        <input id="itemsInBox" type="text" formControlName="itemsInBox" placeholder="Phone, Charger, Cable, Manual" />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="loading">
+          {{ loading ? 'Saving...' : 'Create Product' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

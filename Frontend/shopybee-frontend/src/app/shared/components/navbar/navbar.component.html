@@ -1,0 +1,42 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a class="navbar-brand" routerLink="/catalog">
+      <span class="brand-icon">S</span>
+      <span class="brand-text">Shopybee</span>
+    </a>
+
+    <button class="menu-toggle" (click)="toggleMenu()">
+      <span class="hamburger" [class.open]="menuOpen"></span>
+    </button>
+
+    <div class="navbar-menu" [class.open]="menuOpen">
+      <div class="nav-links">
+        <a routerLink="/catalog" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+          Categories
+        </a>
+
+        @if (isAuthenticated$ | async) {
+          <a routerLink="/cart" routerLinkActive="active" class="cart-link">
+            Cart
+            @if (cartCount$ | async; as count) {
+              <span class="badge">{{ count }}</span>
+            }
+          </a>
+          <a routerLink="/address" routerLinkActive="active">Addresses</a>
+        }
+      </div>
+
+      <div class="nav-auth">
+        @if (isAuthenticated$ | async) {
+          @if (currentUser$ | async; as user) {
+            <span class="user-name">{{ user.name || user.email }}</span>
+          }
+          <button class="btn btn-outline" (click)="logout()">Logout</button>
+        } @else {
+          <a routerLink="/auth/login" routerLinkActive="active" class="btn btn-outline">Login</a>
+          <a routerLink="/auth/register" routerLinkActive="active" class="btn btn-primary">Register</a>
+        }
+      </div>
+    </div>
+  </div>
+</nav>
